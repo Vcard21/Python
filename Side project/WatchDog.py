@@ -150,7 +150,8 @@ if baseline["Baseline_state"] == 0:
         # Path的功能rglob去遍歷那個路徑的某一檔案，遍歷什麼檔案用（）內指定
         print(f"file has been found{file}")
         file_bytes = file.read_bytes()
-        # 抓到的檔案py檔案讀取後用bytes的方式呈現
+        # 抓到的檔案py檔案讀取後用bytes的方式呈現，使用原因:因為sha256實際處理的是檔案實際內容，也就是一串位元組
+        # 而read_bytes就是把實際內容(位元組)取出來，然後再交給sha256計算雜湊值。
         hash_num = hashlib.sha256(file_bytes).hexdigest()
         # 把用bytes方式呈現的file_bytes加上sha256雜湊值，雜湊值用64個十六位進制表示
         directory.execute("INSERT INTO WatchDog(Oldhash, Path_location) VALUES (?,?)", (hash_num, str(file)))
